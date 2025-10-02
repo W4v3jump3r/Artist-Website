@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Name — Artist</title>
+  <meta name="description" content="Portfolio of Your Name — ceramics, mixed media, installation." />
+  <style>
+    /* —— Minimal, typography-first layout inspired by spare artist portfolio sites —— */
+    :root {
+      --bg: #ffffff;
+      --fg: #111111;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --link: #111111;
+      --link-hover: #666666;
+      --maxw: 1100px;
+      --gutter: 20px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 16px; }
+    body {
+      margin: 0; color: var(--fg); background: var(--bg);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      line-height: 1.5;
+      text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { color: var(--link-hover); }
+    img { display: block; width: 100%; height: auto; }
+
+    /* Header / Nav */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,0.9); backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: var(--maxw); margin: 0 auto; padding: 14px var(--gutter);
+      display: grid; grid-template-columns: 1fr auto; align-items: center;
+    }
+    .brand { font-weight: 600; letter-spacing: 0.2px; }
+    .menu { display: flex; gap: 18px; font-size: 0.95rem; }
+
+    /* Sections */
+    section { padding: 56px var(--gutter); }
+    .wrap { max-width: var(--maxw); margin: 0 auto; }
+    h1 { font-size: clamp(1.6rem, 2.5vw, 2rem); margin: 0 0 8px; font-weight: 600; }
+    h2 { font-size: 1rem; font-weight: 500; color: var(--muted); margin: 0; }
+
+    /* Grid gallery */
+    .grid {
+      display: grid; gap: 24px; margin-top: 28px;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+    @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+    figure { margin: 0; }
+    figcaption { font-size: 0.9rem; color: var(--muted); padding-top: 8px; }
+
+    /* Two-column text */
+    .cols { display: grid; gap: 24px; }
+    @media (min-width: 900px) { .cols { grid-template-columns: 1.2fr 1fr; } }
+    .muted { color: var(--muted); }
+
+    /* Lists */
+    .list { list-style: none; padding: 0; margin: 0; }
+    .list li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+    .list li:last-child { border-bottom: none; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--border); padding: 24px var(--gutter) 48px; }
+    .foot { max-width: var(--maxw); margin: 0 auto; color: var(--muted); font-size: 0.9rem; }
+
+    /* Simple lightbox */
+    .lightbox { position: fixed; inset: 0; background: rgba(255,255,255,0.98); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-height: 90vh; max-width: 90vw; box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+    .lightbox button { position: fixed; top: 14px; right: 14px; border: 1px solid var(--border); background: white; padding: 8px 10px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <a id="top"></a>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#top">Your Name</a>
+      <nav class="menu">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#cv">CV</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero / Title -->
+  <section>
+    <div class="wrap">
+      <h1>Your Name</h1>
+      <h2>ceramics • mixed media • installation</h2>
+    </div>
+  </section>
+
+  <!-- Work Grid -->
+  <section id="work">
+    <div class="wrap">
+      <div class="grid" id="gallery">
+        <!-- Replace src values with your own images in /images -->
+        <figure>
+          <img loading="lazy" src="images/work1.jpg" alt="Work title, year">
+          <figcaption><strong>Speaker (detail)</strong>, 2026. glazed ceramic, found objects. variable.</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="images/work2.jpg" alt="Work title, year">
+          <figcaption><strong>Big Box Study</strong>, 2025. mixed media. 24 × 18 in.</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="images/work3.jpg" alt="Work title, year">
+          <figcaption><strong>Home Series #3</strong>, 2025. ceramic, steel. 14 × 10 × 8 in.</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="images/work4.jpg" alt="Installation view">
+          <figcaption><strong>Mausoleum Pop-up</strong>, 2024. installation view.</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="images/work5.jpg" alt="Work title, year">
+          <figcaption><strong>Ha-Ha Object</strong>, 2024. ceramic. 8 × 6 × 5 in.</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="images/work6.jpg" alt="Installation view">
+          <figcaption><strong>Plants Now!</strong>, 2024. installation view.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Statement -->
+  <section id="about">
+    <div class="wrap cols">
+      <div>
+        <h3>Statement</h3>
+        <p>
+          Write 2–4 short paragraphs about your practice. Keep it clear and direct. Mention media,
+          themes, and current lines of inquiry. Avoid CV-style listings here; focus on ideas and process.
+        </p>
+        <p class="muted">Based in Los Angeles, working across ceramics, assemblage, and installation.</p>
+      </div>
+      <div>
+        <h3>Upcoming</h3>
+        <ul class="list">
+          <li><strong>Speaker</strong> — Space O, Nasu, Japan. Early–Mid 2026.</li>
+          <li><strong>Big Box Store</strong> — Works.cited, Los Angeles. Aug 2025.</li>
+          <li><strong>Home</strong> — Bad Year, Los Angeles. Jul 2025.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CV Snapshot (optional full PDF link) -->
+  <section id="cv">
+    <div class="wrap cols">
+      <div>
+        <h3>Selected Exhibitions</h3>
+        <ul class="list">
+          <li>2025 — <em>Big Box Store</em>, Works.cited, Los Angeles (Group)</li>
+          <li>2025 — <em>Home</em>, Bad Year, Los Angeles (Group)</li>
+          <li>2024 — <em>Plants Now! pt.2</em>, MOCA Geffen, Los Angeles (Institution)</li>
+          <li>2024 — <em>Scratching at the Moon</em>, ICA (Institution)</li>
+          <li>2024 — Mountain View Mausoleum Pop‑up, Altadena (Institution)</li>
+        </ul>
+        <p class="muted">Download full CV as PDF: <a href="Zack_Benson_CV.pdf" download>CV</a></p>
+      </div>
+      <div>
+        <h3>Awards & Residencies</h3>
+        <ul class="list">
+          <li>2025 — Sam Francis Foundation Fellowship (nomination)</li>
+          <li>2021–2023 — Thomas T. and Elizabeth Tierney Scholarship in Fine Arts</li>
+          <li>2020 — Windgate Fellowship (nomination via Center for Craft)</li>
+          <li>2018–2020 — Presidential Scholarship, Otis College</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="wrap">
+      <h3>Contact</h3>
+      <p>Email: <a href="mailto:hello@example.com">hello@example.com</a></p>
+      <p>Instagram: <a href="https://instagram.com/yourhandle" target="_blank" rel="noreferrer">@yourhandle</a></p>
+      <p class="muted">Los Angeles, CA</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot">© <span id="year"></span> Your Name. All rights reserved.</div>
+  </footer>
+
+  <!-- Tiny JS: lightbox + year + image click -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Lightbox: click any gallery image to view large
+    const lightbox = document.createElement('div');
+    lightbox.className = 'lightbox';
+    lightbox.innerHTML = '<button aria-label="Close">Close</button><img alt="" />';
+    document.body.appendChild(lightbox);
+
+    const lbImg = lightbox.querySelector('img');
+    const lbBtn = lightbox.querySelector('button');
+    lbBtn.addEventListener('click', () => lightbox.classList.remove('open'));
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+
+    document.querySelectorAll('#gallery img').forEach(img => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src; lbImg.alt = img.alt; lightbox.classList.add('open');
+      });
+      img.style.cursor = 'zoom-in';
+    });
+  </script>
+</body>
+</html>
